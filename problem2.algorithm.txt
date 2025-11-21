@@ -1,0 +1,145 @@
+ALGORITHM dot_product_orthogonal_procedure
+VAR
+    n : INTEGER                    // number of vector pairs
+    i, j, k : INTEGER              // loop counters
+    v1, v2 : ARRAY[0..2] OF REAL   // example vectors of size 3
+    dp : REAL                      // stores dot product
+    orthogonal : BOOLEAN            // stores orthogonal status
+BEGIN
+
+    n := 3    // number of pairs
+
+    // Example vector pairs
+    // Pair 1
+    v1 := [1.0, 2.0, 3.0]
+    v2 := [4.0, -5.0, 6.0]
+
+    // Pair 2
+    // overwrite v1 and v2 in loop
+    // Pair 3
+    // overwrite v1 and v2 in loop
+
+    // Loop through each pair
+    FOR k FROM 0 TO n-1 DO
+
+        // Assign vector values for this pair
+        IF k = 0 THEN
+            v1 := [1.0, 2.0, 3.0]
+            v2 := [4.0, -5.0, 6.0]
+        ELSE IF k = 1 THEN
+            v1 := [2.0, -1.0, 0.0]
+            v2 := [1.0, 2.0, 0.0]
+        ELSE
+            v1 := [1.0, 0.0, 0.0]
+            v2 := [0.0, 1.0, 0.0]
+        END_IF
+
+        // Call procedure to calculate dot product
+        CALL calc_dot_product(v1, v2, dp)
+
+        Write("Vector pair ", k+1, " dot product = ", dp)
+
+        // Check orthogonal
+        IF dp = 0.0 THEN
+            orthogonal := TRUE
+        ELSE
+            orthogonal := FALSE
+        END_IF
+
+        IF orthogonal THEN
+            Write("→ The vectors are orthogonal")
+        ELSE
+            Write("→ The vectors are NOT orthogonal")
+        END_IF
+
+        Write("")   // blank line for clarity
+
+    END_FOR
+
+END
+
+// ---------------- Procedure Definition ----------------
+PROCEDURE calc_dot_product(v1 : ARRAY OF REAL, v2 : ARRAY OF REAL, VAR dp : REAL)
+VAR
+    i : INTEGER
+BEGIN
+    dp := 0.0
+    FOR i FROM 0 TO v1.length-1 DO
+        dp := dp + v1[i] * v2[i]
+    END_FOR
+END_PROCEDURE
+
+
+
+
+
+
+
+
+
+
+
+
+
+ALGORITHM dot_product_orthogonal_function
+VAR
+    n : INTEGER                    // number of vector pairs
+    i, k : INTEGER                 // loop counters
+    v1, v2 : ARRAY[0..2] OF REAL   // example vectors of size 3
+    dp : REAL                       // stores dot product
+    orthogonal : BOOLEAN             // stores orthogonal status
+BEGIN
+
+    n := 3    // number of vector pairs
+
+    // Loop through each pair
+    FOR k FROM 0 TO n-1 DO
+
+        // Assign vector values for this pair
+        IF k = 0 THEN
+            v1 := [1.0, 2.0, 3.0]
+            v2 := [4.0, -5.0, 6.0]
+        ELSE IF k = 1 THEN
+            v1 := [2.0, -1.0, 0.0]
+            v2 := [1.0, 2.0, 0.0]
+        ELSE
+            v1 := [1.0, 0.0, 0.0]
+            v2 := [0.0, 1.0, 0.0]
+        END_IF
+
+        // Call function to calculate dot product
+        dp := dot_product(v1, v2)
+
+        Write("Vector pair ", k+1, " dot product = ", dp)
+
+        // Check orthogonal
+        IF dp = 0.0 THEN
+            orthogonal := TRUE
+        ELSE
+            orthogonal := FALSE
+        END_IF
+
+        IF orthogonal THEN
+            Write("→ The vectors are orthogonal")
+        ELSE
+            Write("→ The vectors are NOT orthogonal")
+        END_IF
+
+        Write("")   // blank line for clarity
+
+    END_FOR
+
+END
+
+// ---------------- Function Definition ----------------
+FUNCTION dot_product(v1 : ARRAY OF REAL, v2 : ARRAY OF REAL) : REAL
+VAR
+    i : INTEGER
+    ps : REAL
+BEGIN
+    ps := 0.0
+    FOR i FROM 0 TO v1.length-1 DO
+        ps := ps + v1[i] * v2[i]
+    END_FOR
+    RETURN ps
+END_FUNCTION
